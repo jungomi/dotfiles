@@ -179,7 +179,10 @@ atuin:
 	echo 'eval "$$(atuin init bash --disable-up-arrow)"' >> ~/.profile
 	echo '# Restore the / in vim mode to do regular search rather than use atuin' >> ~/.profile
 	echo '# This allows a combination to use both, which I prefer for certain situtations.' >> ~/.profile
-	echo $$'bind -m vi-command \'"/": vi-search\'' >> ~/.profile
+	echo '# Needs to be guarded for non-interactive terminals.' >> ~/.profile
+	echo 'if [[ -o vi ]]; then' >> ~/.profile
+	echo $$'  bind -m vi-command \'"/": vi-search\'' >> ~/.profile
+	echo 'fi' >> ~/.profile
 	echo -e "\r\033[2K[ \033[00;32mDONE\033[0m ] Installing atuin"
 
 # z, a smart cd
