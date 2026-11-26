@@ -24,6 +24,8 @@ new = """
 {%- endfor -%}
 set -e
 dest="{{ expected_worktree_path_of_branch(args[0]) }}"
+# jj doesn't create parent directories
+mkdir -p {{ expected_worktree_path_of_branch(args[0]) | dirname }}
 jj workspace add "$dest"{% for a in ns.jj %} {{ a }}{% endfor %}
 wt switch "$dest"{% for a in ns.wt %} {{ a }}{% endfor %}
 """
