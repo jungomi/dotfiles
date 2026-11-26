@@ -170,13 +170,13 @@ tools: cargo-subcommands
 
 # Atuin for fuzzy finding shell completion
 atuin:
-	curl -L https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh -o ~/.bash-preexec.sh
-	curl --proto '=https' --tlsv1.2 -LsSf https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh | ATUIN_NO_MODIFY_PATH=1 sh
+	# The `--only` flag is forwarded to `atuin setup`, which is always called.
+	# But I already have everything configured, so I don't want it to add anything.
+	curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --only
 	echo '' >> ~/.profile
 	echo '# atuin' >> ~/.profile
-	echo '[[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh' >> ~/.profile
 	echo 'export PATH="$$PATH:$(ATUIN_BIN)"' >> ~/.profile
-	echo 'eval "$$(atuin init bash --disable-up-arrow)"' >> ~/.profile
+	echo 'eval "$$(atuin init bash)"' >> ~/.profile
 	echo '# Restore the / in vim mode to do regular search rather than use atuin' >> ~/.profile
 	echo '# This allows a combination to use both, which I prefer for certain situtations.' >> ~/.profile
 	echo '# Needs to be guarded for non-interactive terminals.' >> ~/.profile

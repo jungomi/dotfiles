@@ -4,3 +4,12 @@ enter_accept = false
 # Setting the height to 0 means it uses the alternate screen and therefore the output of the terminal is restored
 # after exiting the history instead of pushing up the number of lines in order to get enough space.
 inline_height = 0
+
+bind_up_arrow = false
+bind_ctrl_r = true
+
+search_mode = "daemon-fuzzy"
+
+[daemon]
+enabled = true
+autostart = true
