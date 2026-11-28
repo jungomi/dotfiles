@@ -5,3 +5,45 @@ worktree-path = "{{ repo_path }}/.wt/{{ branch | sanitize }}"
 # Keep commits instead of squashing before merge.
 # I have no idea why you would want that in a local branch.
 squash = false
+
+[aliases]
+# `wt new` to create a jj workspace.
+# IMPORTANT: `-x` needs to be last, because `-x` is passed to `wt` (consumes all following arguments),
+# everything else is passed to `jj workspace add`.
+new = """
+{%- set ns = namespace(jj=[], wt=[], seen_execute=false) -%}
+{%- for a in args[1:] -%}
+  {%- if a in ["-x", "--execute"] or a is startingwith("--execute=") -%}
+    {%- set ns.seen_execute = true -%}
+  {%- endif -%}
+  {%- if ns.seen_execute -%}
+    {%- set ns.wt = ns.wt + [a] -%}
+  {%- else -%}
+    {%- set ns.jj = ns.jj + [a] -%}
+  {%- endif -%}
+{%- endfor -%}
+set -e
+dest="{{ expected_worktree_path_of_branch(args[0]) }}"
+jj workspace add "$dest"{% for a in ns.jj %} {{ a }}{% endfor %}
+wt switch "$dest"{% for a in ns.wt %} {{ a }}{% endfor %}
+"""
+
+# `wt edit` the jj equivalent to switch.
+# The only added feature is that you can specify the workspace name, like a branch namne,
+# instead of the exact directory.
+edit = """
+{%- if args | length == 0 -%}
+    wt switch
+{%- else -%}
+    {%- set is_shortcut = args[0] in ["-", "^", "@"]
+        or args[0] is startingwith("pr:")
+        or args[0] is startingwith("mr:") -%}
+    {%- if is_shortcut %}
+        dest={{ args[0] }}
+    {%- else %}
+        set -e
+        dest="$(jj --no-pager workspace root --name {{ args[0] }})"
+    {%- endif %}
+    wt switch "$dest" {%- for a in args[1:] %} {{ a }}{%- endfor -%}
+{%- endif -%}
+"""
