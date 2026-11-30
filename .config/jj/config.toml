@@ -30,13 +30,29 @@ pager = "delta"
 [aliases]
 lg = ["log", "-T", "lg"]
 # Fetch from remote and rebase local mutable commits onto updated trunk(), basically `git pull`.
+# This also shows a summary just like `git pull` does, where the before and after IDs are diffed.
 pull = [
     "util",
     "exec",
     "--",
     "bash",
     "-c",
-    "jj git fetch && jj rebase -d 'trunk()'",
+    '''
+    set -e
+    id_template='commit_id ++ " " ++ change_id.short(8)'
+    before=$(jj log --no-graph -r @ -T "$id_template")
+    jj git fetch
+    jj rebase -d 'trunk()'
+    after=$(jj log --no-graph -r @ -T "$id_template")
+
+    read -r before_commit before_change <<< "$before"
+    read -r after_commit after_change <<< "$after"
+    if [[ "$before_commit" != "$after_commit" ]]; then
+        printf '\nChange IDs  %s..%s\nCommit IDs  %.8s..%.8s\n' \
+            "$before_change" "$after_change" "$before_commit" "$after_commit"
+        jj --no-pager diff --stat --from "$before_commit" --to "$after_commit"
+    fi
+    ''',
 ]
 # Just too lazy for an extra subcommand.
 push = ["git", "push"]
