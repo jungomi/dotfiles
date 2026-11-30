@@ -34,6 +34,13 @@ return {
         "Focus code window",
       }
 
+      -- Overwrite the built-in quit to automatically focus the correct window.
+      local quit = actions.actions.quit[1]
+      actions.actions.quit[1] = function()
+        quit()
+        actions.actions.focus_code[1]()
+      end
+
       -- Track the saved state sequence number whenever a buffer is read or written,
       -- and refresh Atone automatically if the tree is currently open.
       vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
