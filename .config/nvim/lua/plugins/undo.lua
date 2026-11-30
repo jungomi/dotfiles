@@ -90,6 +90,7 @@ return {
             focus_code = "<Tab>",
           },
           auto_diff = {
+            quit = { "<C-c>", "gq" },
             focus_code = "<Tab>",
           },
           help = {
