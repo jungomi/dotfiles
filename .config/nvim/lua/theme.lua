@@ -26,6 +26,9 @@ local colours = {
 
   dark_grey = "#7a7a7a",
   dark_border = "#ddd5c1",
+
+  multi_cursor = "#969696",
+  multi_cursor_visual = "#ffeaac",
 }
 
 local theme = {
@@ -41,6 +44,9 @@ local theme = {
     CursorLine = { bg = colours.cursor_line },
     CursorColumn = { bg = colours.cursor_line },
     ColorColumn = { bg = colours.light_grey },
+    -- Multicursor
+    MCursor = { bg = colours.multi_cursor, fg = colours.bg },
+    MCursorVisual = { bg = colours.multi_cursor_visual },
     Visual = { bg = colours.yellow },
     VisualNOS = { bg = colours.light_orange },
     Search = { bg = colours.yellow },

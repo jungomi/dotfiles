@@ -131,7 +131,6 @@ nmap("<leader>eg", "<Cmd>vsp ~/.config/git/config<CR>", { desc = "Config » Git 
 imap("<F1>", "")
 nmap("<F1>", "")
 vmap("<F1>", "")
-nmap("Q", "")
 
 -- For some reason the default of Tab is now to jump in snippets.
 -- Just give me my regular tab.
