@@ -1,5 +1,6 @@
 local colours = require("theme").colours
 local icons = require("icons")
+local multicursor_utils = require("utils.multicursor")
 
 local M = {
   -- Status line
@@ -56,6 +57,16 @@ local function tabs_and_spaces()
   return table.concat(parts)
 end
 
+-- Shows when multicursors are active and whether they follow
+-- Only shows `(follow)` if it does, otherwise it's left out.
+local function multicursor_status()
+  local parts = { "Multi-󰆿" }
+  if vim.bo.follow then
+    table.insert(parts, "(follow)")
+  end
+  return table.concat(parts, " ")
+end
+
 local function left()
   return {
     { buf_nr },
@@ -90,6 +101,11 @@ local function right()
       noice.api.status.mode.get,
       cond = noice.api.status.mode.has,
       color = { fg = colours.purple, gui = "bold" },
+    },
+    {
+      multicursor_status,
+      cond = multicursor_utils.has_multicursors,
+      color = { fg = colours.pink, gui = "bold" },
     },
     { tabs_and_spaces },
     "fileformat",
