@@ -24,10 +24,6 @@
       "rev": "9d1a256e006decc574789dfc7d628ca11644d4c2",
       "src": "https://github.com/uga-rosa/ccc.nvim"
     },
-    "codecompanion.nvim": {
-      "rev": "aa3b23e01fd192f7fa61edb4e84003102645095f",
-      "src": "https://github.com/olimorris/codecompanion.nvim"
-    },
     "codediff.nvim": {
       "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
       "src": "https://github.com/esmuellert/codediff.nvim"
@@ -35,10 +31,6 @@
     "conform.nvim": {
       "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
       "src": "https://github.com/stevearc/conform.nvim"
-    },
-    "copilot.lua": {
-      "rev": "e32af8b7a41e3fc8f57e6735d3a75973b32bbab1",
-      "src": "https://github.com/zbirenbaum/copilot.lua"
     },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
@@ -107,10 +99,6 @@
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/williamboman/mason.nvim"
-    },
-    "mcphub.nvim": {
-      "rev": "7cd5db330f41b7bae02b2d6202218a061c3ebc1f",
-      "src": "https://github.com/ravitemer/mcphub.nvim"
     },
     "mdkite.nvim": {
       "rev": "ea65117cba18469d65d876fcb7c14fc740b748b4",
